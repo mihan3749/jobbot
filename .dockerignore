@@ -1,0 +1,10 @@
+.env
+.env.*
+.git
+.agents
+.aws
+.codex
+.venv
+tg
+**/*.session*
+**/__pycache__

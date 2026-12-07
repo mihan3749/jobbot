@@ -1,0 +1,27 @@
+@startuml
+title Прецеденты JobBot
+left to right direction
+actor "Соискатель" as User
+actor "Администратор" as Admin
+rectangle JobBot {
+  usecase "Задать и просмотреть критерии" as Criteria
+  usecase "Загрузить, заменить или удалить резюме" as Resume
+  usecase "Найти вакансии" as Search
+  usecase "Открыть карточку и оригинал" as Open
+  usecase "Настроить подписку" as Subscribe
+  usecase "Получить уведомление" as Notify
+  usecase "Удалить персональные данные" as Delete
+  usecase "Управлять сбором" as Collect
+  usecase "Запустить сервисы и миграции" as Deploy
+}
+User -- Criteria
+User -- Resume
+User -- Search
+User -- Open
+User -- Subscribe
+User -- Notify
+User -- Delete
+Admin -- Collect
+Admin -- Deploy
+Open ..> Search : <<extend>>
+@enduml

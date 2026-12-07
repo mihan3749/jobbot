@@ -1,0 +1,26 @@
+digraph database {
+  graph [label="Физическая модель PostgreSQL · IDEF1X", labelloc=t, fontname="DejaVu Sans", fontsize=21, nodesep=.4, ranksep=.7, splines=polyline, pad=.25];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, color="#344453", style=filled, fillcolor="#f3f7fa", margin=".14,.07"];
+  edge [arrowhead=dot, arrowsize=.65, color="#344453", fontname="DejaVu Sans", fontsize=9, labeldistance=1.5];
+  users [label="{users|telegram_id bigint PK|subscribed_at timestamptz (O)\lcreated_at timestamptz\l}"];
+  profiles [shape=Mrecord, label="{search_profiles|user_id bigint PK, FK|query_text text\lcriteria jsonb\lrevision bigint\lupdated_at timestamptz\l}"];
+  resumes [shape=Mrecord, label="{resumes|user_id bigint PK, FK|profile jsonb\linput_hash text\lupdated_at timestamptz\l}"];
+  sources [label="{sources|code text PK|name text\lkind text\l}"];
+  vacancies [label="{vacancies|id bigint identity PK|source_code text FK\lurl text\lcanonical_url text AK1\lcontent_hash text AK2\ltitle text\lcompany text (O)\ldescription text\lsalary_min bigint (O)\lsalary_max bigint (O)\lcurrency text (O)\lexperience_min numeric(5,2) (O)\lcity text (O)\lwork_format text (O)\lemployment_type text (O)\lrequired_skills text[]\lpreferred_skills text[]\lpublished_at timestamptz (O)\lcollected_at timestamptz\l}"];
+  identities [shape=Mrecord, label="{vacancy_identities|source_code text PK, FK\lexternal_id text PK\l|vacancy_id bigint FK (O)\l}"];
+  matches [shape=Mrecord, label="{vacancy_matches|user_id bigint PK, FK\lvacancy_id bigint PK, FK\lcache_key text PK\l|score smallint\ldetails jsonb\lcreated_at timestamptz\l}"];
+  notifications [shape=Mrecord, label="{notifications|user_id bigint PK, FK\lvacancy_id bigint PK, FK\l|status text\lcreated_at timestamptz\lsent_at timestamptz (O)\l}"];
+  runs [label="{collection_runs|id bigint identity PK|source_code text FK\lstatus text\lfetched integer\linserted integer\lfailed integer\lerror_kind text (O)\lstarted_at timestamptz\lfinished_at timestamptz\l}"];
+  migrations [label="{schema_migrations|name text PK|applied_at timestamptz\l}"];
+
+  users -> profiles [headlabel=Z];
+  users -> resumes [headlabel=Z];
+  users -> notifications;
+  profiles -> matches;
+  vacancies -> matches;
+  vacancies -> notifications;
+  sources -> identities;
+  sources -> vacancies [style=dashed];
+  sources -> runs [style=dashed];
+  vacancies -> identities [style=dashed, dir=both, arrowtail=odiamond];
+}

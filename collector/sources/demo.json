@@ -1,0 +1,293 @@
+[
+  {
+    "external_id": "1",
+    "url": "https://example.com/jobs/go-1",
+    "title": "Junior Backend Go Developer",
+    "company": "Север Дата",
+    "description": "Учебная вакансия 1. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 121000,
+    "salary_max": 160000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "2",
+    "url": "https://example.com/jobs/go-2",
+    "title": "Middle Backend Go Developer",
+    "company": "Вектор",
+    "description": "Учебная вакансия 2. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 122000,
+    "salary_max": 165000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "3",
+    "url": "https://example.com/jobs/go-3",
+    "title": "Junior Backend Go Developer",
+    "company": "Сибирь Софт",
+    "description": "Учебная вакансия 3. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 123000,
+    "salary_max": 170000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "4",
+    "url": "https://example.com/jobs/go-4",
+    "title": "Middle Backend Go Developer",
+    "company": "Кедр",
+    "description": "Учебная вакансия 4. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 124000,
+    "salary_max": 175000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "5",
+    "url": "https://example.com/jobs/go-5",
+    "title": "Junior Backend Go Developer",
+    "company": "Линия",
+    "description": "Учебная вакансия 5. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 125000,
+    "salary_max": 180000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "6",
+    "url": "https://example.com/jobs/go-6",
+    "title": "Middle Backend Go Developer",
+    "company": "Горизонт",
+    "description": "Учебная вакансия 6. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 126000,
+    "salary_max": 185000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "7",
+    "url": "https://example.com/jobs/go-7",
+    "title": "Junior Backend Go Developer",
+    "company": "Норд",
+    "description": "Учебная вакансия 7. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 127000,
+    "salary_max": 190000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "8",
+    "url": "https://example.com/jobs/go-8",
+    "title": "Middle Backend Go Developer",
+    "company": "Зерно",
+    "description": "Учебная вакансия 8. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 128000,
+    "salary_max": 195000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "9",
+    "url": "https://example.com/jobs/go-9",
+    "title": "Junior Backend Go Developer",
+    "company": "Курс",
+    "description": "Учебная вакансия 9. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 129000,
+    "salary_max": 200000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "10",
+    "url": "https://example.com/jobs/go-10",
+    "title": "Middle Backend Go Developer",
+    "company": "Пик",
+    "description": "Учебная вакансия 10. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 130000,
+    "salary_max": 205000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "11",
+    "url": "https://example.com/jobs/go-11",
+    "title": "Junior Backend Go Developer",
+    "company": "Порт",
+    "description": "Учебная вакансия 11. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 131000,
+    "salary_max": 210000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": "Новосибирск",
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "12",
+    "url": "https://example.com/jobs/go-12",
+    "title": "Middle Backend Go Developer",
+    "company": "Полюс",
+    "description": "Учебная вакансия 12. Разработка Go API и интеграций. Стек Go, PostgreSQL и Git.",
+    "salary_min": 132000,
+    "salary_max": 215000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "city": null,
+    "work_format": "remote",
+    "employment_type": "full_time",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "external_id": "python",
+    "url": "https://example.com/jobs/python",
+    "title": "Python Developer",
+    "company": "Факел",
+    "description": "Анализ и обработка данных на Python, pandas.",
+    "required_skills": [
+      "Python",
+      "pandas"
+    ]
+  },
+  {
+    "external_id": "frontend",
+    "url": "https://example.com/jobs/frontend",
+    "title": "Frontend Developer",
+    "company": "Луч",
+    "description": "React, TypeScript, средний уровень.",
+    "required_skills": [
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "external_id": "extra",
+    "url": "https://example.com/jobs/new-backend",
+    "title": "Новая вакансия Junior Backend Go Developer",
+    "company": "Байкал",
+    "description": "Учебная вакансия для проверки уведомления. Go, PostgreSQL и Git. Удалённая работа.",
+    "required_skills": [
+      "Go",
+      "PostgreSQL"
+    ],
+    "salary_min": 140000,
+    "salary_max": 180000,
+    "currency": "RUB",
+    "experience_min": 1,
+    "work_format": "remote",
+    "extra": true
+  }
+]

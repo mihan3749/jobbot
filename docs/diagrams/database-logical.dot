@@ -1,0 +1,25 @@
+digraph database {
+  graph [label="Логическая модель IDEF1X", labelloc=t, fontname="DejaVu Sans", fontsize=21, nodesep=.45, ranksep=.8, splines=polyline, pad=.25];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#344453", style=filled, fillcolor="#f3f7fa", margin=".15,.08"];
+  edge [arrowhead=dot, arrowsize=.7, color="#344453", fontname="DejaVu Sans", fontsize=10, labeldistance=1.5];
+  users [label="{Пользователь|Telegram ID|Дата включения подписки\lДата регистрации\l}"];
+  profiles [shape=Mrecord, label="{Критерии поиска|Telegram ID (FK)|Текст запроса\lСтруктурированные критерии\lВерсия профиля\lДата обновления\l}"];
+  resumes [shape=Mrecord, label="{Резюме|Telegram ID (FK)|Профессиональные данные\lХеш входа\lДата обновления\l}"];
+  sources [label="{Источник|Код источника|Название\lТип\l}"];
+  vacancies [label="{Вакансия|ID вакансии|Код источника (FK)\lURL и хеш содержимого\lНазвание, компания, описание\lУсловия, навыки, даты\l}"];
+  identities [shape=Mrecord, label="{Идентификатор в источнике|Код источника (FK)\lВнешний ID\l|ID вакансии (FK, O)\l}"];
+  matches [shape=Mrecord, label="{Оценка|Telegram ID (FK)\lID вакансии (FK)\lВерсия оценки\l|Баллы\lПояснение\lДата\l}"];
+  notifications [shape=Mrecord, label="{Уведомление|Telegram ID (FK)\lID вакансии (FK)\l|Состояние\lВремя создания и отправки\l}"];
+  runs [label="{Проход сборщика|ID прохода|Код источника (FK)\lСостояние и счётчики\lПричина ошибки\lНачало и конец\l}"];
+
+  users -> profiles [headlabel=Z];
+  users -> resumes [headlabel=Z];
+  users -> notifications;
+  profiles -> matches;
+  vacancies -> matches;
+  vacancies -> notifications;
+  sources -> identities;
+  sources -> vacancies [style=dashed];
+  sources -> runs [style=dashed];
+  vacancies -> identities [style=dashed, dir=both, arrowtail=odiamond];
+}

@@ -1,0 +1,76 @@
+x-db-env: &db-env
+  PGHOST: db
+  PGPORT: 5432
+  PGDATABASE: jobbot
+  PGUSER: jobbot
+  PGPASSWORD: ${POSTGRES_PASSWORD:-jobbot_local}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jobbot
+      POSTGRES_DB: jobbot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobbot_local}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobbot -d jobbot"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  migrate:
+    image: ${COMPOSE_PROJECT_NAME:-jobbot}-bot:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["migrate"]
+    environment: *db-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  bot:
+    image: ${COMPOSE_PROJECT_NAME:-jobbot}-bot:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *db-env
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      MODEL: ${MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      JOBBOT_MODE: ${JOBBOT_MODE:-live}
+    volumes:
+      - ./config/jobbot.json:/app/config/jobbot.json:ro
+
+  collector:
+    image: ${COMPOSE_PROJECT_NAME:-jobbot}-collector:local
+    build:
+      context: .
+      dockerfile: collector/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *db-env
+      MODEL: ${MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      JOBBOT_MODE: ${JOBBOT_MODE:-live}
+      HH_USER_AGENT: ${HH_USER_AGENT:-}
+      HH_ACCESS_TOKEN: ${HH_ACCESS_TOKEN:-}
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:-}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:-}
+      TELEGRAM_SESSION: ${TELEGRAM_SESSION:-tg/account.session}
+    volumes:
+      - ./config/jobbot.json:/app/config/jobbot.json:ro
+      - ./tg:/app/tg
+
+volumes:
+  db_data:

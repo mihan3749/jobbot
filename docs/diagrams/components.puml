@@ -1,0 +1,22 @@
+@startuml
+title Компоненты JobBot
+left to right direction
+actor Соискатель as U
+cloud "Telegram Bot API" as TG
+cloud "OpenRouter" as LLM
+cloud "Источники вакансий и MTProto" as Sources
+rectangle "Docker Compose" {
+  component "Бот Go" as Bot
+  component "Сборщик Python" as Collector
+  component "Миграции SQL" as Migration
+  database "PostgreSQL" as DB
+}
+U -- TG : личный чат
+Bot --> TG : long polling, сообщения и файлы
+Bot --> LLM : критерии, резюме и оценки
+Bot --> DB : профили, каталог, оценки и подписки
+Collector --> Sources : API, HTML, Telethon
+Collector --> LLM : обработка постов
+Collector --> DB : вакансии и запуски
+Migration --> DB : схема
+@enduml

@@ -1,0 +1,17 @@
+{
+  "collection_interval_seconds": 900,
+  "notification_interval_seconds": 30,
+  "notification_threshold": 75,
+  "candidate_limit": 30,
+  "llm_timeout_seconds": 25,
+  "llm_max_tokens": 2300,
+  "llm_temperature": 0,
+  "llm_json_mode": false,
+  "sources": [
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "limit": 15, "query": "программист OR разработчик", "area": "113"},
+    {"code": "habr", "name": "Хабр Карьера", "kind": "habr", "enabled": true, "limit": 15, "query": ""},
+    {"code": "arbeitnow", "name": "Arbeitnow", "kind": "arbeitnow", "enabled": true, "limit": 20},
+    {"code": "grafana", "name": "Grafana Labs", "kind": "greenhouse", "enabled": true, "limit": 20, "board": "grafanalabs", "company": "Grafana Labs"},
+    {"code": "telegram", "name": "Telegram-каналы", "kind": "telegram", "enabled": true, "limit": 6, "channels": ["devjobs"]}
+  ]
+}

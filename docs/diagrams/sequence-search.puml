@@ -1,0 +1,22 @@
+@startuml
+title Последовательность — поиск вакансий
+actor "Соискатель" as U
+participant "Telegram Bot API" as TG
+participant "Бот Go" as Bot
+database PostgreSQL as DB
+participant OpenRouter as LLM
+U -> TG : /search
+Bot -> TG : getUpdates
+TG --> Bot : команда
+Bot -> DB : критерии и резюме, SQL-кандидаты
+DB --> Bot : профили и вакансии
+Bot -> DB : загрузить оценки по версии профиля
+DB --> Bot : кэш оценок
+loop Пакеты до пяти кандидатов без оценки
+  Bot -> LLM : критерии, резюме, вакансии
+  LLM --> Bot : JSON с оценками и пояснениями
+  Bot -> DB : сохранить проверенные оценки
+end
+Bot -> TG : ранжированный список и страницы
+TG --> U : до 10 вакансий на странице
+@enduml
