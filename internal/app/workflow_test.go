@@ -71,12 +71,16 @@ func TestBotWorkflow(t *testing.T) {
 
 	router := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var in struct {
-			Messages []struct{ Content string }
+			Messages  []struct{ Content string }
+			MaxTokens json.RawMessage `json:"max_tokens"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&in); err != nil || len(in.Messages) != 2 {
 			t.Error("unexpected OpenRouter request body")
 			w.WriteHeader(http.StatusBadRequest)
 			return
+		}
+		if in.MaxTokens != nil {
+			t.Error("the OpenRouter request specifies a token budget")
 		}
 		input := in.Messages[1].Content
 		if strings.Contains(input, "contact@example.org") || strings.Contains(input, "Тестовый Пользователь") {
@@ -135,7 +139,7 @@ func TestBotWorkflow(t *testing.T) {
 	defer router.Close()
 
 	client := telegram.Client{HTTP: telegramAPI.Client(), BaseURL: telegramAPI.URL, Token: "fake"}
-	engine := llm.Client{HTTP: router.Client(), URL: router.URL, Model: "fake", Key: "fake", MaxTokens: 1500}
+	engine := llm.Client{HTTP: router.Client(), URL: router.URL, Model: "fake", Key: "fake"}
 	a := New(config.Config{CandidateLimit: 25, NotificationScore: 75, Mode: "live"}, db, engine, client)
 	user := telegram.User{ID: userID}
 	chat := telegram.Chat{ID: userID, Type: "private"}

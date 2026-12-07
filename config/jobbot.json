@@ -3,8 +3,7 @@
   "notification_interval_seconds": 30,
   "notification_threshold": 75,
   "candidate_limit": 30,
-  "llm_timeout_seconds": 25,
-  "llm_max_tokens": 2300,
+  "llm_timeout_seconds": 65,
   "llm_temperature": 0,
   "llm_json_mode": false,
   "sources": [

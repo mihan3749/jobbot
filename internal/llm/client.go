@@ -32,15 +32,14 @@ type Client struct {
 	URL         string
 	Key         string
 	Model       string
-	MaxTokens   int
 	Temperature float64
 	JSONMode    bool
 }
 
 func (c Client) Fingerprint(task string) string {
 	prompts := map[string]string{"criteria": criteriaPrompt, "resume": resumePrompt, "rank": rankPrompt}
-	return fmt.Sprintf("%x", sha256.Sum256([]byte(fmt.Sprintf("%s/%d/%g/%t/%s",
-		c.Model, c.MaxTokens, c.Temperature, c.JSONMode, prompts[task]))))
+	return fmt.Sprintf("%x", sha256.Sum256([]byte(fmt.Sprintf("%s/%g/%t/%s",
+		c.Model, c.Temperature, c.JSONMode, prompts[task]))))
 }
 
 func (c Client) Criteria(ctx context.Context, text string) (model.Criteria, error) {
@@ -96,7 +95,7 @@ func (c Client) complete(ctx context.Context, prompt string, input, target any, 
 		return errors.New("could not encode OpenRouter input")
 	}
 	payload := map[string]any{
-		"model": c.Model, "temperature": c.Temperature, "max_tokens": c.MaxTokens,
+		"model": c.Model, "temperature": c.Temperature,
 		"messages": []message{{Role: "system", Content: prompt}, {Role: "user", Content: string(data)}},
 	}
 	if c.JSONMode {

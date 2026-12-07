@@ -64,6 +64,14 @@ class CollectorTests(unittest.TestCase):
         extract.assert_called_once_with("Новости", {})
         ignore.assert_called_once_with("devjobs/2")
 
+    def test_telegram_extraction_leaves_token_budget_to_openrouter(self):
+        settings = {"llm_temperature": 0, "llm_timeout_seconds": 25, "llm_json_mode": False}
+        response = {"choices": [{"message": {"content": '{"is_vacancy": false}'}}]}
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fake", "MODEL": "fake"}), \
+             patch.object(telegram, "get_json", return_value=response) as api:
+            self.assertIsNone(telegram.extract("Новости", settings))
+        self.assertNotIn("max_tokens", api.call_args.kwargs["payload"])
+
 
 @unittest.skipUnless(os.getenv("JOBBOT_TEST_DATABASE"), "requires JOBBOT_TEST_DATABASE")
 class CollectorDatabaseTests(unittest.TestCase):

@@ -55,7 +55,6 @@ def extract(text, settings):
     payload = {
         "model": model,
         "temperature": settings["llm_temperature"],
-        "max_tokens": settings["llm_max_tokens"],
         "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": text[:10_000]}],
     }
     if settings["llm_json_mode"]:

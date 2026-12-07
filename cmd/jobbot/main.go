@@ -64,7 +64,7 @@ func run(ctx context.Context) error {
 		}
 		engine = llm.Client{
 			HTTP: &http.Client{Timeout: time.Duration(cfg.LLMTimeout) * time.Second},
-			URL:  llm.Endpoint, Key: key, Model: modelName, MaxTokens: cfg.LLMMaxTokens,
+			URL:  llm.Endpoint, Key: key, Model: modelName,
 			Temperature: cfg.LLMTemperature, JSONMode: cfg.LLMJSONMode,
 		}
 	}

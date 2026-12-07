@@ -11,7 +11,6 @@ type Config struct {
 	NotificationScore    int     `json:"notification_threshold"`
 	CandidateLimit       int     `json:"candidate_limit"`
 	LLMTimeout           int     `json:"llm_timeout_seconds"`
-	LLMMaxTokens         int     `json:"llm_max_tokens"`
 	LLMTemperature       float64 `json:"llm_temperature"`
 	LLMJSONMode          bool    `json:"llm_json_mode"`
 	Mode                 string  `json:"-"`
@@ -20,7 +19,7 @@ type Config struct {
 func Load(path, mode string) (Config, error) {
 	cfg := Config{
 		NotificationInterval: 30, NotificationScore: 75, CandidateLimit: 30,
-		LLMTimeout: 25, LLMMaxTokens: 2300, Mode: mode,
+		LLMTimeout: 65, Mode: mode,
 	}
 	if cfg.Mode == "" {
 		cfg.Mode = "live"
@@ -37,7 +36,7 @@ func Load(path, mode string) (Config, error) {
 	}
 	if cfg.NotificationInterval < 1 || cfg.NotificationScore < 0 || cfg.NotificationScore > 100 ||
 		cfg.CandidateLimit < 1 || cfg.CandidateLimit > 100 || cfg.LLMTimeout < 1 ||
-		cfg.LLMMaxTokens < 1 || cfg.LLMTemperature < 0 || cfg.LLMTemperature > 2 {
+		cfg.LLMTemperature < 0 || cfg.LLMTemperature > 2 {
 		return cfg, fmt.Errorf("invalid matching or OpenRouter limits")
 	}
 	return cfg, nil
