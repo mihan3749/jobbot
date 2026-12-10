@@ -6,8 +6,8 @@
 
 1. В Telegram откройте [BotFather](https://t.me/BotFather), выполните /newbot и сохраните полученный токен в BOT_TOKEN. Откройте личный чат с новым ботом.
 2. Если файла .env ещё нет, скопируйте .env.example. Заполните OPENROUTER_API_KEY и MODEL. MODEL содержит идентификатор модели из каталога OpenRouter. Выберите пароль локальной PostgreSQL в POSTGRES_PASSWORD при первом развёртывании.
-3. Проверьте список источников в config/jobbot.json. Включение источника задаёт enabled, число записей за цикл — limit. Адаптеры HH и Хабр Карьеры понимают query; HH также принимает код региона area, Greenhouse — board, company и необязательную подстроку query. Arbeitnow принимает необязательную подстроку query. Для HH рекомендуется задать HH_USER_AGENT с именем приложения и контактной почтой. При наличии доступа добавьте HH_ACCESS_TOKEN.
-4. Для Telegram-каналов создайте на my.telegram.org приложение в API development tools. Запишите TELEGRAM_API_ID и TELEGRAM_API_HASH. Настройте публичные юзернеймы в channels. Преднастроен @devjobs. Если сбор каналов не нужен, выключите этот источник через enabled.
+3. Проверьте список источников в config/jobbot.json. Поле `enabled` включает сбор. У hh.ru и Хабр Карьеры `par_page` задаёт размер страницы, а `page` — максимальное количество страниц с начала выдачи. Оба источника принимают `query`, hh.ru также принимает код региона `area`. Для hh.ru задайте `HH_ACCESS_TOKEN` и укажите имя приложения и контактную почту в `HH_USER_AGENT`.
+4. Для Telegram-каналов создайте на my.telegram.org приложение в API development tools. Запишите TELEGRAM_API_ID и TELEGRAM_API_HASH. Укажите каждое публичное имя отдельным элементом `channels`. Пример списка — `["devjobs", "geekjobs"]`. Если сбор каналов не нужен, выключите этот источник через enabled.
 5. Поместите авторизованную сессию в tg/account.session. Для другого имени укажите путь внутри контейнера с префиксом tg/ в TELEGRAM_SESSION. Для создания сессии выполните интерактивную команду ниже и введите телефон, код и при необходимости пароль двухфакторной аутентификации в терминале.
 
 ```sh
@@ -19,6 +19,14 @@ docker compose run --rm --no-deps --user "$(id -u):$(id -g)" \
 
 Файл .env и каталог tg/ исключены из исходников и контекста сборки. Удерживайте один процесс с этой Telethon-сессией. Сессия предназначена для чтения настроенных публичных каналов. 
 [Bot API](https://core.telegram.org/bots/api) · [Параметры Telegram API](https://core.telegram.org/api/obtaining_api_id) · [Telethon](https://docs.telethon.dev/en/stable/basic/signing-in.html) · [OpenRouter](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion)
+
+| Источник | Размер страницы | Число страниц или сообщений за проход |
+|---|---|---|
+| hh.ru | `par_page` от 1 до 100 | `page: 0` обходит все доступные страницы в пределах первых 2 000 позиций. Положительное значение ограничивает число страниц |
+| Хабр Карьера | `par_page` от 1 до 50 | `page` от 1 |
+| Telegram | | `limit` последних сообщений на канал |
+
+Для нескольких запросов к одной площадке добавьте отдельную запись в `sources` для каждого `query`. Одинаковый `code` объединяет вакансии и проверку повторов по идентификатору. Поля `par_page` и `page` задаются для каждой записи. При переносе предыдущей конфигурации замените `limit` на `par_page` у hh.ru и Хабр Карьеры и добавьте `page`. Уже собранные вакансии остаются в базе. [Поиск вакансий hh.ru](https://api.hh.ru/openapi/redoc#tag/Poisk-vakansij/operation/get-vacancies)
 
 ## Запуск, миграции и проверка
 

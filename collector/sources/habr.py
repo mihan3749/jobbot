@@ -9,6 +9,7 @@ from collector.http import request
 from collector.vacancy import Vacancy, html_text
 
 BASE = "https://career.habr.com"
+MAX_PAGE_SIZE = 50
 
 
 class VacancyPage(HTMLParser):
@@ -75,12 +76,8 @@ def as_object(value):
     return value if isinstance(value, dict) else {}
 
 
-def fetch(source, known):
-    search = f"?{urlencode({'q': source['query']})}" if source.get("query") else ""
-    page = parse(request(f"{BASE}/vacancies{search}"))
-    if not page.links and not source.get("query"):
-        raise ValueError("vacancy links missing")
-    for path in page.links[:source["limit"]]:
+def vacancies(paths, known):
+    for path in paths:
         if known(path.rsplit("/", 1)[1]):
             continue
         try:
@@ -92,3 +89,24 @@ def fetch(source, known):
             reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
             logging.warning("Habr vacancy unavailable (%s)", reason)
             yield None
+
+
+def fetch(source, known):
+    per_page = source["par_page"]
+    args = {"per_page": per_page}
+    if source.get("query"):
+        args["q"] = source["query"]
+    for page in range(1, source["page"] + 1):
+        args["page"] = page
+        try:
+            listing = parse(request(f"{BASE}/vacancies?{urlencode(args)}"))
+        except HTTPError as error:
+            if page > 1 and error.code == 404:
+                error.close()
+                return
+            raise
+        if not listing.links and page == 1 and not source.get("query"):
+            raise ValueError("vacancy links missing")
+        yield from vacancies(listing.links[:per_page], known)
+        if len(listing.links) < per_page:
+            return

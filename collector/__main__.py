@@ -11,10 +11,10 @@ from urllib.error import HTTPError
 import psycopg
 
 from collector import storage
-from collector.sources import arbeitnow, demo, greenhouse, habr, hh, telegram
+from collector.sources import demo, habr, hh, telegram
 
-ADAPTERS = {"arbeitnow": arbeitnow.fetch, "greenhouse": greenhouse.fetch,
-            "habr": habr.fetch, "hh": hh.fetch, "demo": demo.fetch}
+ADAPTERS = {"habr": habr.fetch, "hh": hh.fetch, "demo": demo.fetch}
+PAGE_SIZES = {"hh": hh.MAX_PAGE_SIZE, "habr": habr.MAX_PAGE_SIZE}
 
 
 def run_source(conn, source, settings, stop):
@@ -47,6 +47,8 @@ def run_source(conn, source, settings, stop):
                 logging.warning("%s vacancy could not be saved (%s)", code, type(error).__name__)
     except Exception as error:
         error_kind = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+        if isinstance(error, HTTPError):
+            error.close()
     status = "success"
     if error_kind or failed:
         status = "partial" if fetched > failed else "error"
@@ -85,9 +87,20 @@ def main():
         if not sources:
             parser.error("unknown source")
     for source in sources:
-        if (not isinstance(source["limit"], int) or not 1 <= source["limit"] <= 100
-                or source["kind"] not in {*ADAPTERS, "telegram"}):
-            parser.error("invalid source limit or kind")
+        kind = source["kind"]
+        if kind in PAGE_SIZES:
+            per_page, pages = source.get("par_page"), source.get("page")
+            if type(per_page) is not int or not 1 <= per_page <= PAGE_SIZES[kind]:
+                parser.error(f"{source['code']}: par_page must be an integer from 1 to {PAGE_SIZES[kind]}")
+            min_pages = 0 if kind == "hh" else 1
+            if type(pages) is not int or pages < min_pages:
+                parser.error(f"{source['code']}: page must be an integer at least {min_pages}")
+        elif kind in {"telegram", "demo"}:
+            limit = source.get("limit")
+            if type(limit) is not int or not 1 <= limit <= 100:
+                parser.error(f"{source['code']}: limit must be an integer from 1 to 100")
+        else:
+            parser.error(f"unknown source kind: {kind}")
 
     stop = threading.Event()
     signal.signal(signal.SIGINT, lambda *_: stop.set())

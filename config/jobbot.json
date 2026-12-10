@@ -1,5 +1,5 @@
 {
-  "collection_interval_seconds": 900,
+  "collection_interval_seconds": 3600,
   "notification_interval_seconds": 30,
   "notification_threshold": 75,
   "candidate_limit": 30,
@@ -7,10 +7,22 @@
   "llm_temperature": 0,
   "llm_json_mode": false,
   "sources": [
-    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "limit": 15, "query": "программист OR разработчик", "area": "113"},
-    {"code": "habr", "name": "Хабр Карьера", "kind": "habr", "enabled": true, "limit": 15, "query": ""},
-    {"code": "arbeitnow", "name": "Arbeitnow", "kind": "arbeitnow", "enabled": true, "limit": 20},
-    {"code": "grafana", "name": "Grafana Labs", "kind": "greenhouse", "enabled": true, "limit": 20, "board": "grafanalabs", "company": "Grafana Labs"},
-    {"code": "telegram", "name": "Telegram-каналы", "kind": "telegram", "enabled": true, "limit": 6, "channels": ["devjobs"]}
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "программист OR разработчик OR software engineer", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "1С разработчик", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "UI/UX", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "JavaScript", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "QA", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "DevOps", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "Python", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "Backend", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "Java", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "Frontend", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "C++", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "Golang", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "PHP", "area": "113"},
+    {"code": "hh", "name": "HeadHunter", "kind": "hh", "enabled": true, "par_page": 100, "page": 5, "query": "AI/LLM разработчик/инженер", "area": "113"},
+    {"code": "habr", "name": "Хабр Карьера", "kind": "habr", "enabled": true, "par_page": 20, "page": 5, "query": "программист"},
+    {"code": "habr", "name": "Хабр Карьера", "kind": "habr", "enabled": true, "par_page": 20, "page": 5, "query": "разработчик"},
+    {"code": "telegram", "name": "Telegram-каналы", "kind": "telegram", "enabled": true, "limit": 100, "channels": ["devjobs", "geekjobs", "habr_career", "it_vakansii_jobs", "getitrussia", "jobforjunior", "juniors_rabota_jobs", "fordev", "forfrontend", "forpython", "forallmobile", "forallqa", "devops_jobs", "odsjobs", "forgamedev", "productjobgo", "remoteit"]}
   ]
 }
